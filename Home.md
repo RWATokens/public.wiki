@@ -48,13 +48,13 @@ ST22 tokens are classified as **Category 5 Digital Securities** under SEC Releas
 
 ---
 
-## Documentation Suite — 17 Documents
+## Documentation Suite — 26 Documents
 
 ### Whitepaper
 
 | Document | Description |
 |---|---|
-| Technical Whitepaper V8 | Complete 16-section specification — all nine layers, account schemas, error codes, CPI interfaces, formal verification, CEDEX API, beta validation forensics |
+| Technical White Paper V8 | Complete 16-section specification — all nine layers, account schemas, error codes, CPI interfaces, formal verification, CEDEX API, beta validation forensics |
 
 ### Tier 1 — Core Technical Reference
 
@@ -64,29 +64,42 @@ ST22 tokens are classified as **Category 5 Digital Securities** under SEC Releas
 | 2 | Smart Contract Reference | Developers, Auditors | 5 on-chain programs — instructions, account schemas, PDA registry, events, state machines, CPI map, errors 6001–6042 / 7001–7010 |
 | 3 | Security Model | Engineers, Auditors, Risk Teams | Trust assumptions, threat model, attack surface, key management, oracle fail-safe, economic attacks, Certora invariants, beta post-mortems, bug bounty ($100K critical) |
 | 4 | CEDEX API Reference | Developers, Trading Desks | REST + WebSocket — 7 public / 5 authenticated endpoints, 5 WS channels, wallet auth, compliance pre-flight, error reference, code examples (TS/Python/cURL) |
-| 5 | Architecture Decisions | Engineers, Evaluators | 10 ADRs — Solana over Ethereum, Custom AMM, Global Pool, LP burned, Ed25519 custody, dual AML, 5% fee, Common Class B, GENIUS Act, Jito MEV |
-| 6 | Deployment Guide | DevOps, Contributors | Build → deploy → verify → monitor — local/devnet/mainnet, 22-item checklist, initialization, upgrade/rollback, troubleshooting |
-| 7 | Changelog | All | V5.0–V8.0 — breaking changes, features, deprecations, beta metrics, migration guides |
+| 5 | CEDEX API Changelog | Developers, Integrators | API versioning (semantic), v1.0.0 initial surface, planned v1.1/v1.2 additions, deprecation policy, SDK compatibility matrix |
+| 6 | Architecture Decision Records | Engineers, Evaluators | 10 ADRs — Solana over Ethereum, Custom AMM, Global Pool, LP burned, Ed25519 custody, dual AML, 5% fee, Common Class B, GENIUS Act, Jito MEV |
+| 7 | Deployment Guide | DevOps, Contributors | Build → deploy → verify → monitor — local/devnet/mainnet, 22-item checklist, initialization, upgrade/rollback, troubleshooting |
+| 8 | Changelog | All | V5.0–V8.0 — breaking changes, features, deprecations, beta metrics, migration guides |
 
-### Tier 2 — Operations & Integration
-
-| # | Document | Audience | Description |
-|---|---|---|---|
-| 8 | Issuer Onboarding Guide | Issuers, Issuer Counsel | 9 stages (application → live trading) — board resolution, Certificate of Designation, Empire custody, Reg D/S, minting, CEDEX listing, costs, timeline, counsel requirements |
-| 9 | Oracle Integration Guide | Oracle Operators, DevOps | 5 oracle categories with TypeScript relay code — custody, OFAC indexer, AML bridge, TWAP consumer, EDGAR pipeline, fail-safe cascade, chaos testing, key rotation |
-| 10 | Testing Guide | Contributors, QA | Unit (Rust) · integration (Anchor) · fuzz (100K+) · Certora (6 invariants) · load (600 TPS) · chaos — CI/CD GitHub Actions, coverage targets, pre-deployment checklist |
-| 11 | Contributing Guide | Contributors | Branch strategy, Conventional Commits, PR process with layer-impact template, Rust/TypeScript style, security-critical requirements, V8 terminology, BSL 1.1 |
-| 12 | Network Configuration | DevOps, Integrators | Program IDs, RPC endpoints (Helius/Triton), PDA derivation code, multi-sig addresses, production parameters, SDK config, env vars, Token-2022 reference |
-
-### Tier 3 — Compliance, Strategy & Reference
+### Tier 2 — Operations and Integration
 
 | # | Document | Audience | Description |
 |---|---|---|---|
-| 13 | Compliance Integration Guide | Compliance Officers, Risk Teams | 42 controls → CFR citations, Category 1 Model B requirements, BSA/AML program, OFAC sanctions, holding period, record keeping, on-chain verification, institutional due diligence checklist |
-| 14 | Incident Response Playbook | Operations, On-Call | P0–P3 classification, 7 runbooks (custody discrepancy, exploit, oracle failure, RPC, circuit breaker, regulatory freeze, key compromise), communication protocol, post-mortem template |
-| 15 | Competitive Analysis | Investors, Executive Team | Securitize benchmark, ERC-3643 vs ST22, 9-platform landscape, SWOT, use case fit matrix, transaction economics, regulatory positioning, competitive moats |
-| 16 | FAQ and Troubleshooting | All | 35+ questions (investors, issuers, developers, compliance, GROO), Transfer Hook error resolution (6001–6042), CEDEX/wallet/oracle/SDK troubleshooting |
-| 17 | Glossary | All | 75+ terms across 13 categories — authoritative terminology reference, V7/V8 tags, 17 deprecated terms with correct replacements |
+| 9 | Issuer Onboarding Technical Guide | Issuers, Issuer Counsel | 9 stages (application → live trading) — board resolution, Certificate of Designation, Empire custody, Reg D/S, minting, CEDEX listing, costs, timeline, counsel requirements |
+| 10 | Oracle Integration Guide | Oracle Operators, DevOps | 5 oracle categories with TypeScript relay code — custody, OFAC indexer, AML bridge, TWAP consumer, EDGAR pipeline, fail-safe cascade, chaos testing, key rotation |
+| 11 | OTCM Protocol Testing Guide | Contributors, QA | Unit (Rust) · integration (Anchor) · fuzz (100K+) · Certora (6 invariants) · load (600 TPS) · chaos — CI/CD GitHub Actions, coverage targets |
+| 12 | OTCM Protocol Contributing Guide | Contributors | Branch strategy, Conventional Commits, PR process with layer-impact template, Rust/TypeScript style, security-critical requirements, V8 terminology, BSL 1.1 |
+| 13 | OTCM Protocol Network Configuration | DevOps, Integrators | Program IDs, RPC endpoints (Helius/Triton), PDA derivation code, multi-sig addresses, production parameters, SDK config, env vars, Token-2022 reference |
+
+### Tier 3 — Compliance, Strategy and Reference
+
+| # | Document | Audience | Description |
+|---|---|---|---|
+| 14 | OTCM Protocol Compliance Integration Guide | Compliance Officers, Risk Teams | 42 controls → CFR citations, Category 1 Model B requirements, BSA/AML program, OFAC sanctions, holding period, record keeping, on-chain verification, institutional due diligence checklist |
+| 15 | OTCM Protocol Incident Response Playbook | Operations, On-Call | P0–P3 classification, 7 runbooks (custody discrepancy, exploit, oracle failure, RPC, circuit breaker, regulatory freeze, key compromise), communication protocol, post-mortem template |
+| 16 | OTCM Protocol Competitive Analysis | Investors, Executive Team | Securitize benchmark, ERC-3643 vs ST22, 9-platform landscape, SWOT, use case fit matrix, transaction economics, regulatory positioning, competitive moats |
+| 17 | OTCM Protocol FAQ Troubleshooting | All | 35+ questions (investors, issuers, developers, compliance, GROO), Transfer Hook error resolution (6001–6042), CEDEX/wallet/oracle/SDK troubleshooting |
+| 18 | OTCM Protocol Glossary | All | 75+ terms across 13 categories — authoritative terminology reference, V7/V8 tags, 17 deprecated terms with correct replacements |
+
+### Platform Deep Dives
+
+| # | Document | Audience | Description |
+|---|---|---|---|
+| 19 | Solana Blockchain Foundation | All — especially Ethereum-native developers | Why Solana, Proof of History, Sealevel, SPL Token-2022 vs SPL Token, Transfer Hook mechanics, the bypass problem, Ethereum comparison, network stability |
+| 20 | Empire Stock Transfer Integration | Issuers, Compliance, Counsel, Auditors | Dual role deep-dive — custody architecture, Ed25519 attestation lifecycle, Master Securityholder File, KYC/KYB/AML/OFAC/KYW verification, Transfer Hook integration map, protective conversion, tripartite agreement, conflict disclosure |
+| 21 | OTCM Protocol Tokenomics Deep Dive | Investors, Evaluators | Two-token architecture (GROO Utility + ST22), 5% fee flow diagrams, staking mechanics (8–60% APY, 2.6-day epochs, 2% reinvestment), GROO bonding curve and graduation, Global Pool funding sources, deflationary burns, fee justification |
+| 22 | OTCM Protocol Priority Governance | Institutional Evaluators, Auditors, SEC | Governance philosophy, immutable vs adjustable parameters, corporate governance layer, multi-sig architecture, timelock mechanics, proposal lifecycle, upgrade protocol, Control 42, pool governance, emergency response, transparency |
+| 23 | OTCM Protocol AI IDOS Module | Issuers, Investors, Data Teams | Layer 9 — EDGAR NLP pipeline, Liquidity Distress Index, 8-K trigger alerts, IDOS composite scoring (7 signals), Recovery Probability Score, wallet profiling, investor targeting, staking tier access gates, per-operation token burns, data moat |
+| 24 | Priority Stablecoin | Investors, Issuers, Developers | USDC/PYUSD settlement — GENIUS Act compliance, end-to-end purchase flows (primary + secondary), fiat on-ramp options, on-chain settlement mechanics, settlement finality, stablecoin risk framework, CTR/BSA implications, developer integration |
+| 25 | OTCM Protocol Infrastructure Overview | Operations, DevOps, Auditors | Cloud architecture (DigitalOcean), environment separation, production hardening, CI/CD pipeline, network security (4 layers), data encryption, monitoring/alerting, backup/DR, blockchain RPC, compliance posture — no IPs or hostnames |
 
 ---
 
