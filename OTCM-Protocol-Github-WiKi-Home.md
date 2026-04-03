@@ -1,30 +1,4 @@
-<html><head></head><body><h1>OTCM Protocol Github WiKi</h1>
-<p><strong>Institutional-Grade Digital Securities Infrastructure on Solana</strong></p>
-<p>Groovy Company, Inc. dba OTCM Protocol | OTC: GROO | Wyoming Corporation</p>
-<hr>
-<h2>Overview</h2>
-<p>OTCM Protocol is a nine-layer Solana Mainnet-Beta infrastructure platform for tokenizing OTC Microcap companies and foreign exchanges as <strong>ST22 Digital Securities</strong>. Each ST22 token represents 1:1 beneficial ownership in Common Class B shares held in perpetual custody by Empire Stock Transfer, an SEC §17A-registered transfer agent and qualified custodian.</p>
-<p>ST22 tokens are classified as <strong>Category 5 Digital Securities</strong> under SEC Release No. 33-11412 (March 17, 2026), operating within the <strong>Category 1 Model B</strong> architecture defined by the January 28, 2026 Joint Staff Statement on Tokenized Securities.</p>
-<hr>
-<h2>Platform Metrics</h2>
-
-Metric | Value
--- | --
-Token Standard | SPL Token-2022 (Solana)
-Security Controls | 42 immutable Transfer Hook controls per transfer
-Validation Latency | <10ms per hook invocation
-Block Time | ~400ms (matches Empire custody oracle refresh)
-Transaction Cost | ~$0.00025 per ST22 transfer
-Settlement Finality | ~13 seconds (32 confirmations)
-Compliance-Verified TPS | 400–600
-Full Swap Compute | ~800,000 CU (57% of Solana limit)
-Codebase | ~560,000 lines of original source
-Bypass Possibility | Zero — Solana runtime-enforced
-Beta Validation | 3 issuers, $7M+ processed, 42/42 controls validated
-
-
-<hr>
-<p><em>OTCM Protocol — Creating markets where none exist.</em></p></body></html># OTCM Protocol
+# OTCM Protocol GitHub Wiki
 
 **Institutional-Grade Digital Securities Infrastructure on Solana**
 
@@ -74,19 +48,57 @@ ST22 tokens are classified as **Category 5 Digital Securities** under SEC Releas
 
 ---
 
-## Wiki Navigation
+## Documentation Suite — 17 Documents
 
-### Technical Whitepaper V8.0
+### Whitepaper
 
-The complete technical specification — 16 sections covering all nine layers, account schemas, error codes, CPI interfaces, formal verification invariants, CEDEX API, deployment architecture, and beta validation forensics.
+| Document | Description |
+|---|---|
+| Technical Whitepaper V8 | Complete 16-section specification — all nine layers, account schemas, error codes, CPI interfaces, formal verification, CEDEX API, beta validation forensics |
+
+### Tier 1 — Core Technical Reference
+
+| # | Document | Audience | Description |
+|---|---|---|---|
+| 1 | SDK Reference | Developers | `@otcm-protocol/sdk` v1.0 — Transfer Hook, CEDEX trading, oracle monitoring, WebSocket, error handling, PDA utilities |
+| 2 | Smart Contract Reference | Developers, Auditors | 5 on-chain programs — instructions, account schemas, PDA registry, events, state machines, CPI map, errors 6001–6042 / 7001–7010 |
+| 3 | Security Model | Engineers, Auditors, Risk Teams | Trust assumptions, threat model, attack surface, key management, oracle fail-safe, economic attacks, Certora invariants, beta post-mortems, bug bounty ($100K critical) |
+| 4 | CEDEX API Reference | Developers, Trading Desks | REST + WebSocket — 7 public / 5 authenticated endpoints, 5 WS channels, wallet auth, compliance pre-flight, error reference, code examples (TS/Python/cURL) |
+| 5 | Architecture Decisions | Engineers, Evaluators | 10 ADRs — Solana over Ethereum, Custom AMM, Global Pool, LP burned, Ed25519 custody, dual AML, 5% fee, Common Class B, GENIUS Act, Jito MEV |
+| 6 | Deployment Guide | DevOps, Contributors | Build → deploy → verify → monitor — local/devnet/mainnet, 22-item checklist, initialization, upgrade/rollback, troubleshooting |
+| 7 | Changelog | All | V5.0–V8.0 — breaking changes, features, deprecations, beta metrics, migration guides |
+
+### Tier 2 — Operations & Integration
+
+| # | Document | Audience | Description |
+|---|---|---|---|
+| 8 | Issuer Onboarding Guide | Issuers, Issuer Counsel | 9 stages (application → live trading) — board resolution, Certificate of Designation, Empire custody, Reg D/S, minting, CEDEX listing, costs, timeline, counsel requirements |
+| 9 | Oracle Integration Guide | Oracle Operators, DevOps | 5 oracle categories with TypeScript relay code — custody, OFAC indexer, AML bridge, TWAP consumer, EDGAR pipeline, fail-safe cascade, chaos testing, key rotation |
+| 10 | Testing Guide | Contributors, QA | Unit (Rust) · integration (Anchor) · fuzz (100K+) · Certora (6 invariants) · load (600 TPS) · chaos — CI/CD GitHub Actions, coverage targets, pre-deployment checklist |
+| 11 | Contributing Guide | Contributors | Branch strategy, Conventional Commits, PR process with layer-impact template, Rust/TypeScript style, security-critical requirements, V8 terminology, BSL 1.1 |
+| 12 | Network Configuration | DevOps, Integrators | Program IDs, RPC endpoints (Helius/Triton), PDA derivation code, multi-sig addresses, production parameters, SDK config, env vars, Token-2022 reference |
+
+### Tier 3 — Compliance, Strategy & Reference
+
+| # | Document | Audience | Description |
+|---|---|---|---|
+| 13 | Compliance Integration Guide | Compliance Officers, Risk Teams | 42 controls → CFR citations, Category 1 Model B requirements, BSA/AML program, OFAC sanctions, holding period, record keeping, on-chain verification, institutional due diligence checklist |
+| 14 | Incident Response Playbook | Operations, On-Call | P0–P3 classification, 7 runbooks (custody discrepancy, exploit, oracle failure, RPC, circuit breaker, regulatory freeze, key compromise), communication protocol, post-mortem template |
+| 15 | Competitive Analysis | Investors, Executive Team | Securitize benchmark, ERC-3643 vs ST22, 9-platform landscape, SWOT, use case fit matrix, transaction economics, regulatory positioning, competitive moats |
+| 16 | FAQ and Troubleshooting | All | 35+ questions (investors, issuers, developers, compliance, GROO), Transfer Hook error resolution (6001–6042), CEDEX/wallet/oracle/SDK troubleshooting |
+| 17 | Glossary | All | 75+ terms across 13 categories — authoritative terminology reference, V7/V8 tags, 17 deprecated terms with correct replacements |
+
+---
+
+## Whitepaper V8.0 — Section Index
 
 | Section | Topic | Key Content |
 |---|---|---|
 | **Section 1** | Protocol Overview | Vision, ST22 lifecycle, key differentiators |
 | **Section 2** | Technical Architecture | Nine-layer stack, cross-layer communication, Solana foundation, deployment architecture, testing methodology |
-| **Section 3** | Transfer Hooks | 42 controls (8 categories), Rust implementation, account schemas (SecurityConfig, HoldingPeriodAccount, CustodyOracle, OFACOracle, AMLOracle), PDA derivations, error code registry (6001–6042), CPI interface, formal verification invariants, beta validation forensics |
+| **Section 3** | Transfer Hooks | 42 controls (8 categories), Rust implementation, account schemas, PDA derivations, error code registry (6001–6042), CPI interface, formal verification invariants, beta validation forensics |
 | **Section 4** | Liquidity Pool | Global Unified CEDEX Pool, funding sources, permanence guarantee, fee structure |
-| **Section 5** | AMM & CEDEX | CPMM math, u128 arithmetic, rounding policy, dual-layer execution, order types, MEV protection, compute unit budget, REST API specification |
+| **Section 5** | AMM and CEDEX | CPMM math, u128 arithmetic, rounding policy, dual-layer execution, order types, MEV protection, compute unit budget, REST API specification |
 | **Section 6** | Oracle Network | Five oracle categories, asymmetric fail-safe, custody Ed25519, OFAC/SDN, AML scoring, TWAP, EDGAR intelligence |
 | **Section 7** | Governance | Authority levels, governance boundaries, timelock mechanism |
 | **Section 8** | Wallet | iOS/Android, Ledger Enterprise, KYC gate, hardware wallet integration |
@@ -158,9 +170,13 @@ The complete technical specification — 16 sections covering all nine layers, a
 ### PDA Seeds
 
 ```
-SecurityConfig:      [b"security-config", mint]
+SecurityConfig:       [b"security-config", mint]
 HoldingPeriodAccount: [b"holding-period", mint, beneficiary]
-CustodyOracle:       [b"custody-oracle", mint]
+CustodyOracle:        [b"custody-oracle", mint]
+OFACOracle:           [b"ofac-oracle"]
+AMLOracle:            [b"aml-oracle", wallet]
+Pool:                 [b"pool", mint]
+GlobalPool:           [b"global-pool"]
 ```
 
 ---
@@ -189,7 +205,7 @@ CustodyOracle:       [b"custody-oracle", mint]
 Rust 1.75+  ·  Solana CLI 1.18+  ·  Anchor 0.30+  ·  Node.js 20 LTS
 ```
 
-### Build & Test
+### Build and Test
 
 ```bash
 git clone https://github.com/otcm-protocol/otcm-protocol.git
@@ -208,17 +224,6 @@ const hook = await client.verifyTransferHook(mintAddress);
 // hook.controlsActive === 42
 // hook.bypassPossible === false
 ```
-
----
-
-## Links
-
-| Resource | URL |
-|---|---|
-| Website | [[otcm.io](https://otcm.io/)](https://otcm.io) |
-| CEDEX Exchange | [[cedex.market](https://cedex.market/)](https://cedex.market) |
-| Lightpaper V8 | [[otcm.io/lightpaper](https://otcm.io/lightpaper)](https://otcm.io/lightpaper) |
-| Contact | frank@otcm.io |
 
 ---
 
