@@ -2,7 +2,7 @@
 
 **Institutional-Grade Digital Securities Infrastructure on Solana**
 
-Groovy Company, Inc. dba OTCM Protocol | OTC: GROO | Wyoming Corporation
+Groovy Company, Inc. dba OTCM Protocol
 
 ---
 
