@@ -50,3 +50,24 @@
 * [[AI IDOS Module]]
 * [[Priority Stablecoin]]
 * [[Infrastructure Overview]]
+
+---
+
+**Platform Roadmap**
+
+* [[Platform Roadmap README]]
+* [[Genesis Items]]
+* [[Growth Items]]
+* [[Expansion Items]]
+* [[Scale Items]]
+* [[GitHub Labels]]
+
+---
+
+**Project Item Cards**
+
+* [[Item Genesis Card — CEDEX Core v1.0]]
+* [[Item Genesis Card — CEDEX API v1.0.0]]
+* [[Item Genesis Card — Canary Trading]]
+* [[Item Genesis Card — Public Testnet]]
+* [[Item Genesis Card — Public Mainnet Launch]]
