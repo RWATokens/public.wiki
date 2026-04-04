@@ -64,7 +64,7 @@
 
 ---
 
-**Project Item Cards**
+**Project Roadmap Item Cards**
 
 * [[Item Genesis Card — CEDEX Core v1.0]]
 * [[Item Genesis Card — CEDEX API v1.0.0]]
