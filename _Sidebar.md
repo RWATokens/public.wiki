@@ -71,3 +71,4 @@
 * [[Item Genesis Card — Canary Trading]]
 * [[Item Genesis Card — Public Testnet]]
 * [[Item Genesis Card — Public Mainnet Launch]]
+* [[Item Genesis Card — SDK v1.0.x Release]]
