@@ -74,4 +74,5 @@
 * [[Item Genesis Card — SDK v1.0.x Release]]
 * [[Editing Item Genesis Card — SEC Release No. 33‐11412]]
 * [[Editing Item Genesis Card — Joint Staff Statement on Tokenized Securities]]
+* [[Editing Item Genesis Card — Common Class B Migration]]
 
