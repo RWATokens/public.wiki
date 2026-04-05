@@ -73,4 +73,5 @@
 * [[Item Genesis Card — Public Mainnet Launch]]
 * [[Item Genesis Card — SDK v1.0.x Release]]
 * [[Editing Item Genesis Card — SEC Release No. 33‐11412]]
+* [[Editing Item Genesis Card — Joint Staff Statement on Tokenized Securities]]
 
