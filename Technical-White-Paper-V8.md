@@ -19,8 +19,8 @@ Three-token architecture in Section 12 | Section now distinguishes GROO Utility 
 Regulatory classification corrected | "Category 5 Digital Securities" terminology removed throughout. SEC Release No. 33-11412 establishes Category 1 / Category 2; Joint Staff Statement establishes Model A / Model B. Consistent Category 1 Model B language used.
 Exemption terminology corrected | "Rule 506(c)" qualifier removed; consistent Reg D used per regulatory writing convention.
 Section 1 reframed | Distress narrative ($50B trapped / 5M shareholders / grey market) removed in favor of institutional opportunity framing.
-Section 13 roadmap collapsed | Only Q3 2026 CEDEX trading GA is forward-looking. Modules 2 and 3 are present-state — production-ready and open for issuer/operator onboarding today.
-Section 16 (Beta Forensics) reframed | Beta validation now explicitly identified as pre-rebrand under predecessor brand OTCM Protocol. Forensic data preserved; framing updated.
+Roadmap section collapsed | Only Q3 2026 CEDEX trading GA is forward-looking. Modules 2 and 3 are present-state — production-ready and open for issuer/operator onboarding today.
+Section 17 (Beta Forensics) reframed | Beta validation now explicitly identified as pre-rebrand under predecessor brand OTCM Protocol. Forensic data preserved; framing updated.
 Version skip (V9.0 not published) | Version 10.0 published in alignment with the consolidated documentation suite (No-Action Letter V10.3, this whitepaper, supporting collateral). No V9.0 was published.
 
 
@@ -60,8 +60,8 @@ Groovy Company, Inc. | Version 10.0 | May 2026
 | Regulatory classification corrected | "Category 5 Digital Securities" terminology removed throughout. SEC Release No. 33-11412 establishes Category 1 / Category 2; Joint Staff Statement establishes Model A / Model B. Consistent **Category 1 Model B** language used. |
 | Exemption terminology corrected | "Rule 506(c)" qualifier removed; consistent **Reg D** used per regulatory writing convention. |
 | Section 1 reframed | Distress narrative ($50B trapped / 5M shareholders / grey market) removed in favor of institutional opportunity framing. |
-| Section 13 roadmap collapsed | Only Q3 2026 CEDEX trading GA is forward-looking. Modules 2 and 3 are present-state — production-ready and open for issuer/operator onboarding today. |
-| Section 16 (Beta Forensics) reframed | Beta validation now explicitly identified as pre-rebrand under predecessor brand OTCM Protocol. Forensic data preserved; framing updated. |
+| Roadmap section collapsed | Only Q3 2026 CEDEX trading GA is forward-looking. Modules 2 and 3 are present-state — production-ready and open for issuer/operator onboarding today. |
+| Section 17 (Beta Forensics) reframed | Beta validation now explicitly identified as pre-rebrand under predecessor brand OTCM Protocol. Forensic data preserved; framing updated. |
 | Version skip (V9.0 not published) | Version 10.0 published in alignment with the consolidated documentation suite (No-Action Letter V10.3, this whitepaper, supporting collateral). No V9.0 was published. |
 
 ---
@@ -80,13 +80,14 @@ Groovy Company, Inc. | Version 10.0 | May 2026
 10. Section 10: Regulatory Compliance Architecture
 11. Section 11: ERC-3643 vs. ST22 — T-REX vs. CEDEX
 12. Section 12: Tokenomics
-13. Section 13: Module 2 — Real Estate Tokens
-14. Section 14: Module 3 — CORECM Tokens
-15. Section 15: Roadmap
-16. Section 16: Pre-Rebrand Empirical Validation
-17. Section 17: Conclusion
-18. Section 18: References
-19. Glossary
+13. Section 13: Module 1: ST22 — Equity Issuer Operations
+14. Section 14: Module 2: Real Estate — Property Appraisal
+15. Section 15: Module 3: CORECM — Reserve Attestation
+16. Section 16: Roadmap
+17. Section 17: Pre-Rebrand Empirical Validation
+18. Section 18: Conclusion
+19. Section 19: References
+20. Glossary
 
 ---
 
@@ -1317,13 +1318,94 @@ Fee discounts apply to CEDEX secondary trading only. Primary offering fee is fix
 
 ---
 
-# Section 13: Module 2 — Real Estate Tokens
+# Section 13: Module 1: ST22 — Equity Issuer Operations
 
 ## 13.1 Overview
 
-Module 2 tokenizes fractional ownership of income-producing commercial real estate on the same nine-layer architecture as Module 1. Property is held in a Nevada corporation (typically converted from a Nevada LLC); Common Class B shares of that corporation are held in custody by Empire Stock Transfer; tokens minted 1:1 against the Common B equity are subject to all 42 Transfer Hook controls.
+Module 1 is the equities-tokenization product. ST22 Digital Securities are SPL Token-2022 mints representing direct beneficial ownership in Common Class B shares of equity issuers. Each ST22 token is backed 1:1 by Common B shares held in custody by Empire Stock Transfer; each transfer is gated by all 42 Transfer Hook controls; secondary trading occurs on CEDEX against the Global Unified CEDEX Liquidity Pool.
+
+ST22 is the first production module and the foundation on which Modules 2 and 3 extend. The module scopes to global equities — OTC microcap, NASDAQ, NYSE, AMEX, TSX, LSE, Tokyo, Hong Kong, and other exchange-listed issuers. The protocol architecture is venue-agnostic; production rollout is sequenced through 2026–2028 by transfer agent onboarding cadence per venue (see Section 16 Roadmap).
 
 ## 13.2 Module-Specific Architecture
+
+| Component | Module 1 Specification |
+|---|---|
+| **Underlying instrument** | Common Class B equity authorized by issuer board resolution, governed by the issuer's Certificate of Designation filed with the Secretary of State of the issuer's jurisdiction of incorporation |
+| **Custody** | Empire Stock Transfer holds Common Class B shares of the equity issuer (SEC §17A-registered transfer agent framework) |
+| **Pricing model** | CPMM with TWAP reference (Pyth Network, 30-min window, 60 minimum observations) — continuous on-chain pricing |
+| **Initial token pricing** | Issuer-set offering price under Reg D / Reg S — no fractionalization premium (the underlying instrument is the share itself) |
+| **Circuit breakers** | ±10% in 5 minutes triggers 15-minute halt; >2% single-trade price impact vs TWAP blocks the trade |
+| **Distributions** | Issuer corporate actions (dividends, splits, reverse splits, special distributions) flow through Empire to token holders pro-rata; on-chain distribution events anchored as corporate-action records |
+| **Issuer transfer agent of record** | Each issuer's existing transfer agent (e.g., Pacific Stock Transfer, VStock Transfer) integrated for share-level recordkeeping; Empire serves as the §17A custodian for the tokenization custody artifact |
+| **Listing venue** | Mint metadata carries the issuer's primary listing venue (`OTC` / `NASDAQ` / `NYSE` / `AMEX` / `TSX` / `LSE` / `TYO` / `HKEX` / `Other`) for issuer-side recordkeeping; protocol behavior is venue-agnostic |
+| **Layer reuse** | All nine layers — L2 Transfer Hooks (with Common B custody oracle), L3 Global Unified Pool, L4 CPMM with TWAP, L5 CEDEX, L6 oracle network with EDGAR feed (Control 12), L7 governance, L8 wallet, L9 AI module IDOS scoring |
+
+## 13.3 Tokenization Pathway
+
+```
+Equity issuer board resolution (Common Class B authorization)
+  → Filing of Certificate of Designation with Secretary of State
+  → Empire Stock Transfer custody deposit (Common B shares)
+  → Mint creation with Transfer Hook extension (IRREVERSIBLE)
+  → Reg D (US accredited) / Reg S (non-US) offering via Empire onboarding
+  → GENIUS Act-compliant stablecoin settlement (USDC/PYUSD)
+  → Holding period enforcement on-chain:
+      Rule 144: 6 months (US / Reg D)
+      Reg S:   12 months (non-US)
+  → Secondary trading on CEDEX (cedex.market)
+      42 Transfer Hook controls on every trade
+      CPMM pricing against Global Unified CEDEX Liquidity Pool
+      TWAP reference from Pyth Network
+  → Issuer corporate actions (dividends, splits) anchored on-chain
+```
+
+## 13.4 Common Class B Authorization
+
+ST22 issuance is gated by the issuer's board-approved Common Class B authorization. The on-chain `CommonBAuthAccount` (PDA seeded by the mint) records the authorization reference (board resolution), authorization date, authorized share count, and outstanding token supply. Layer 6 oversight continuously verifies that on-chain issuance does not exceed the board-approved authorization.
+
+| Disposition | Trigger | Effect |
+|---|---|---|
+| `Active` | Authorization current and within validity window | Issuance permitted; secondary trading proceeds normally |
+| `PendingRenewal` | Authorization within renewal window or pending board action | Issuance gated; secondary trading proceeds with elevated Layer 6 oversight |
+| `Expired` | Authorization lapsed without renewal | Issuance halted; secondary trading proceeds with heightened Control 36 (Protective Conversion) monitoring |
+
+Authorization headroom — the difference between authorized shares and outstanding tokens — is exposed to issuers and SDK clients and serves as the primary gate on incremental issuance.
+
+## 13.5 Corporate Action Mechanics
+
+Equity issuers periodically execute corporate actions affecting outstanding shares. ST22 token holders receive these corporate actions pro-rata to their on-chain holdings, with Empire Stock Transfer serving as the recordkeeper for the underlying share-level action and the protocol anchoring the on-chain manifestation.
+
+| Action Type | On-Chain Mechanic |
+|---|---|
+| **Cash dividend** | Distributed in USDC or PYUSD pro-rata to holders. Distribution event anchored on-chain with effective slot, per-token amount, recipient count, and aggregate distribution amount. |
+| **Forward stock split** | Token supply expands by the split ratio; existing holdings rebase proportionally. `CommonBAuthAccount` updates to reflect new authorized share count. |
+| **Reverse stock split** | Token supply contracts by the split ratio; existing holdings rebase proportionally. `CommonBAuthAccount` updates to reflect new authorized share count. |
+| **Special distribution** | One-time cash distribution treated identically to a cash dividend at the on-chain layer. |
+| **Authorization update** | Board approval of additional Common B shares (or replacement of an expiring authorization) updates the `CommonBAuthAccount` after Empire records the share-level update. |
+
+Each corporate-action event emits a structured on-chain record consumable by SDK clients (`client.equity.getCorporateActions`, `client.equity.watchIssuerEvents`) and front-end interfaces.
+
+## 13.6 SEC EDGAR Integration
+
+The Layer 6 EDGAR oracle (described in Section 6.5) is the principal Module 1-specific compliance feed. It continuously monitors each ST22 issuer's SEC filings for events affecting transferability and tokenization eligibility:
+
+- **8-K filings** — material events (mergers, restatements, regulatory actions)
+- **10-K / 10-Q delinquency** — going concern opinions, late-filer notices
+- **Form D** — capital-formation activity
+- **SEC enforcement actions** — Control 36 (Protective Conversion) auto-trigger if SEC enforcement action detected against the issuer
+- **Rule 15c2-11 compliance** — required for OTC-listed issuers; lapse halts transfers via Control 12 (Issuer Eligibility)
+
+If an issuer's SEC registration lapses, Control 12 halts transfers for that issuer's tokens until registration is restored. Layer 9 (Predictive AI Module) consumes the same EDGAR pipeline for IDOS scoring across the equities universe.
+
+---
+
+# Section 14: Module 2: Real Estate — Property Appraisal
+
+## 14.1 Overview
+
+Module 2 tokenizes fractional ownership of income-producing commercial real estate on the same nine-layer architecture as Module 1. Property is held in a Nevada corporation (typically converted from a Nevada LLC); Common Class B shares of that corporation are held in custody by Empire Stock Transfer; tokens minted 1:1 against the Common B equity are subject to all 42 Transfer Hook controls.
+
+## 14.2 Module-Specific Architecture
 
 | Component | Module 2 Specification |
 |---|---|
@@ -1335,7 +1417,7 @@ Module 2 tokenizes fractional ownership of income-producing commercial real esta
 | **Distributions** | Net rental income distributed on-chain in USDC or PYUSD on a fixed cadence |
 | **Layer reuse** | All nine layers — L2 Transfer Hooks (with property-instrument-specific custody oracle), L3 Global Unified Pool, L4 CPMM, L5 CEDEX, L6 oracle network with appraisal feed addition, L7 governance, L8 wallet, L9 AI module RE-extension |
 
-## 13.3 Tokenization Pathway
+## 14.3 Tokenization Pathway
 
 ```
 Income-producing property (Nevada LLC)
@@ -1352,19 +1434,19 @@ Income-producing property (Nevada LLC)
   → Net rental income distributed to token holders in USDC/PYUSD
 ```
 
-## 13.4 Reappraisal Cycle and Circuit Breaker Interaction
+## 14.4 Reappraisal Cycle and Circuit Breaker Interaction
 
 Independent appraisals on a fixed cadence trigger on-chain NAV updates. The Layer 6 property appraisal oracle hashes and signs the appraisal artifact; the signed hash is anchored on-chain as the new reference NAV. The Layer 2 circuit breakers (Controls 20–23) continue to operate against the new reference. Manipulation of the reappraisal artifact is prevented by Empire's Ed25519 signature on the Layer 6 attestation.
 
 ---
 
-# Section 14: Module 3 — CORECM Tokens
+# Section 15: Module 3: CORECM — Reserve Attestation
 
-## 14.1 Overview
+## 15.1 Overview
 
 Module 3 tokenizes royalty and project-equity instruments for mineral, oil, and gas operators on the same nine-layer architecture. The platform supports two structures depending on jurisdiction and Joint Operating Agreement (JOA) constraints: (a) royalty interest stripped from the mineral estate, or (b) project-equity Common Class B in the operating entity.
 
-## 14.2 Module-Specific Architecture
+## 15.2 Module-Specific Architecture
 
 | Component | Module 3 Specification |
 |---|---|
@@ -1376,7 +1458,7 @@ Module 3 tokenizes royalty and project-equity instruments for mineral, oil, and 
 | **JOA-aware distribution logic** | On-chain waterfall logic encodes JOA terms — working interests, payouts, lifting costs — eliminating the manual reconciliation that breaks royalty distribution at scale |
 | **Layer reuse** | All nine layers — L2 with reserve-attestation custody oracle, L3 Global Unified Pool, L4 CPMM with waterfall extension, L5 CEDEX, L6 oracle network with reserve-attestation and production-report feeds, L7 governance, L8 wallet, L9 AI module CORECM-extension |
 
-## 14.3 Tokenization Pathway
+## 15.3 Tokenization Pathway
 
 ```
 Operator authorizes royalty interest or project-equity Common B
@@ -1392,19 +1474,19 @@ Operator authorizes royalty interest or project-equity Common B
   → Quarterly reserve attestation refreshes on-chain backing record
 ```
 
-## 14.4 SPE-PRMS Reserve Attestation
+## 15.4 SPE-PRMS Reserve Attestation
 
 Reserve volumes are attested by an independent reserve engineer compliant with the Society of Petroleum Engineers Petroleum Resources Management System (SPE-PRMS). The attestation is hashed and signed; the signed hash is anchored on-chain as the Module 3 backing record. Quarterly attestations refresh the record. Stale attestations (>2 quarters) trigger transfer halts via Layer 6 fail-safe behavior.
 
-## 14.5 JOA-Aware Distribution Logic
+## 15.5 JOA-Aware Distribution Logic
 
 Joint Operating Agreement terms — working interest splits, royalty waterfalls, lifting-cost mechanics, payouts — are encoded into Layer 4 CPMM distribution logic at mint creation. Production reports trigger on-chain stablecoin distributions in accordance with the encoded waterfall. This eliminates the manual reconciliation step that historically breaks royalty distribution at scale, particularly for multi-operator and multi-tract working-interest structures.
 
 ---
 
-# Section 15: Roadmap
+# Section 16: Roadmap
 
-## 15.1 Current State and Forward Timeline
+## 16.1 Current State and Forward Timeline
 
 | Phase | Timeline | Key Milestones |
 |---|---|---|
@@ -1414,7 +1496,7 @@ Joint Operating Agreement terms — working interest splits, royalty waterfalls,
 | **Growth** | 2027–2028 | Multi-venue equities (NYSE / AMEX / TSX / LSE / Tokyo / HK) · 1,000+ issuers across all three modules · UK / EU / UAE jurisdictions · Wormhole NTT cross-chain · Governance activation |
 | **Scale** | 2028+ | Global RWA infrastructure across all three modules · EVM compatibility · institutional adoption at scale |
 
-## 15.2 Cross-Chain Interoperability Roadmap
+## 16.2 Cross-Chain Interoperability Roadmap
 
 | Phase | Technology | Scope |
 |---|---|---|
@@ -1423,7 +1505,7 @@ Joint Operating Agreement terms — working interest splits, royalty waterfalls,
 
 **Architectural constraint:** Cross-chain representation tokens must maintain Transfer Hook compliance equivalence. Any chain that cannot enforce the 42 controls natively will use a lock-and-mint pattern where the canonical token remains on Solana with full Transfer Hook enforcement.
 
-## 15.3 Solana Network Stability
+## 16.3 Solana Network Stability
 
 The platform's infrastructure benefits from Solana's validator client diversity strategy:
 
@@ -1433,9 +1515,9 @@ The platform's infrastructure benefits from Solana's validator client diversity 
 
 ---
 
-# Section 16: Pre-Rebrand Empirical Validation
+# Section 17: Pre-Rebrand Empirical Validation
 
-## 16.1 Overview
+## 17.1 Overview
 
 Platform architecture was validated through beta deployment on Solana Mainnet across three issuers under the predecessor brand OTCM Protocol (dba cancelled May 1, 2026): GROO (Groovy Company, Inc.), GRLF (Green Leaf Innovations, Inc.), and MSPC (MetroSpace Company). Beta deployment confirmed both the viability of the tokenization architecture and — critically — the empirical evidence for why every layer of the nine-layer stack exists.
 
@@ -1454,7 +1536,7 @@ The findings documented below are derived from on-chain forensic analysis of liv
 | Peak-to-trough price collapse (GRLF) | -93.69% |
 | Value extracted by bots (GROO) | ~$5,750,000 |
 
-## 16.2 Core Finding: External DEXs Bypass Transfer Hooks
+## 17.2 Core Finding: External DEXs Bypass Transfer Hooks
 
 The single most important finding across all three beta deployments:
 
@@ -1486,7 +1568,7 @@ ON EXTERNAL DEX (Raydium — Post-Graduation):
 
 **Architectural conclusion:** Only controls enforced at the contract level (liquidity lock, vesting) survived external DEX deployment. All controls requiring Transfer Hook invocation were rendered inoperative. This finding is the empirical foundation for CEDEX (Layer 5) and the Custom AMM (Layer 4).
 
-## 16.3 GROO Launch — Sniper Attack Forensics
+## 17.3 GROO Launch — Sniper Attack Forensics
 
 **Date:** October 31, 2025 · **Peak Market Cap:** $6,000,000 · **Post-Attack Market Cap:** $250,000 (-95.8% in <2 hours) · **Estimated Bots:** ~1,000+ coordinated wallets · **Value Extracted:** ~$5,750,000
 
@@ -1523,7 +1605,7 @@ T+2:00:00  Stabilizes at $250,000 (-95.8%)
 | 20-min cooldown | Prevent rapid dumps | Completely bypassed | AMM doesn't check cooldown state |
 | Anti-whale protection | Limit large positions | Whales accumulated freely | No enforcement layer on external DEX |
 
-## 16.4 GRLF Launch — Bot Dominance & Copycat Analysis
+## 17.4 GRLF Launch — Bot Dominance & Copycat Analysis
 
 **Date:** December 1–3, 2025 · **Price Collapse:** -93.69% · **Bot transactions:** 34+ identified (85% of all post-launch activity) · **Human transactions:** 6 (15% of activity) · **Copycat tokens deployed:** 6 fraudulent tokens on external platforms
 
@@ -1549,7 +1631,7 @@ Six fraudulent GRLF-named tokens were deployed on Pump.fun, Raydium, and Moonsho
 
 **Architectural implication:** On CEDEX, only Empire Stock Transfer-verified issuers with completed KYC/KYB can create tokens. Each token is backed 1:1 by an underlying instrument in SEC-registered custody. Copycat deployment is structurally impossible because token creation requires on-chain issuer verification + Empire custody deposit.
 
-## 16.5 Findings → Architecture Mapping
+## 17.5 Findings → Architecture Mapping
 
 Every major V10 architectural decision traces directly to a beta finding:
 
@@ -1567,7 +1649,7 @@ Every major V10 architectural decision traces directly to a beta finding:
 | Liquidity drained to $0.65 on unauthorized pool | LP tokens burned at initialization — no withdrawal function exists | L3 |
 | Community confusion — "which token is real?" | CEDEX as single verified venue. Tokens require Empire custody deposit. One official token per issuer. | L5, L8 |
 
-## 16.6 Validation Summary
+## 17.6 Validation Summary
 
 The beta program provided empirical proof of two facts:
 
@@ -1579,7 +1661,7 @@ The V10 architecture is not theoretical. It is the engineering response to $5.75
 
 ---
 
-# Section 17: Conclusion
+# Section 18: Conclusion
 
 RWA Tokens represents institutional-grade infrastructure for tokenizing real-world assets across three asset classes — global equities, commercial real estate, and mineral and hydrocarbon project interests — built on Solana Mainnet-Beta with securities compliance enforced at the token transfer primitive.
 
@@ -1591,7 +1673,7 @@ Three modules. One protocol. One compliance backbone. One trading venue. Permane
 
 ---
 
-# Section 18: References
+# Section 19: References
 
 ## Securities Regulation
 
