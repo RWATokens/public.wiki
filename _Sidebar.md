@@ -4,7 +4,7 @@
 
 **Whitepaper**
 
-* [[Technical White Paper V8]]
+* [[Technical White Paper V10]]
 
 ---
 
